@@ -76,4 +76,4 @@ air-quality-analysis-and-prediction/
 
 ---
 
-_Turning air quality data into meaningful insights and predictions._
+_Decoding Air Quality. Predicting Tomorrow._
