@@ -10,6 +10,7 @@ __pycache__/
 venv/
 .venv/
 env/
+.virtual_documents
 
 # Environment variables
 .env
