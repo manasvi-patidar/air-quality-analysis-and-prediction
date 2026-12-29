@@ -1,71 +1,146 @@
 # 🌎 VayuTrace
 
-### Air Quality Analysis & Prediction Across Indian Cities
+### Air Quality Analysis & AQI Estimation Across Indian Cities
 
-VayuTrace is an end-to-end data analytics and machine learning project focused on analyzing air quality patterns and predicting Air Quality Index (AQI) levels across Indian cities.
+An end-to-end Data Science and Machine Learning project exploring air pollution patterns across Indian cities and estimating the Air Quality Index (AQI) using pollutant measurements, temporal features, and supervised regression models.
+
+## 📌 Project Overview
+
+VayuTrace is an end-to-end Data Science and Machine Learning project focused on analyzing air quality patterns across Indian cities and estimating the Air Quality Index (AQI).
+
+The project combines exploratory data analysis, feature engineering, and regression models to study pollution trends and estimate AQI using pollutant concentrations and temporal features.
 
 ## 🎯 Project Objectives
 
-- Analyze air quality trends across Indian cities.
-- Explore seasonal variations and pollution patterns.
-- Study the relationship between major air pollutants.
-- Identify key factors influencing AQI levels.
-- Build machine learning models to predict AQI.
+- Analyze air quality and pollution trends across Indian cities.
+- Explore pollutant distributions, correlations, and seasonal patterns.
+- Perform data cleaning, missing value treatment, and feature engineering.
+- Develop and compare regression models for AQI estimation.
+- Apply time-series cross-validation and hyperparameter tuning.
+- Evaluate models using MAE, RMSE, and R².
+- Interpret model performance and identify key AQI influencing factors.
 
-## 📊 Key Analysis Areas
+## 📦 Dataset
 
-- Exploratory Data Analysis (EDA)
-- AQI distribution and trends
-- PM2.5 and PM10 analysis
-- Pollutant correlation analysis
-- Seasonal and geographical variations
-- Feature engineering and selection
+The project uses the [Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) dataset, specifically `city_day.csv`, comprising **29,531 daily records** across multiple Indian cities and containing pollutant concentrations, temporal attributes, and AQI measurements.
 
-## 🤖 Machine Learning
+- **Features:** 16 columns
+- **Target Variable:** AQI (Air Quality Index)
 
-- Data preprocessing
-- Model training and evaluation
-- Model comparison and selection
-- AQI prediction
+## 🔄 Project Workflow
 
-## 🛠️ Tech Stack
+1. **Data Loading & Inspection** — Load the dataset and examine its structure.
+2. **Data Cleaning** — Handle missing values, outliers, and invalid measurements.
+3. **Exploratory Data Analysis (EDA)** — Analyze pollutant distributions, correlations, and temporal trends.
+4. **Feature Engineering** — Extract temporal features and encode categorical variables.
+5. **Model Development** — Train and compare multiple regression models.
+6. **Model Validation & Tuning** — Apply time-series cross-validation and hyperparameter optimization.
+7. **Model Evaluation** — Assess performance using MAE, RMSE, and R².
+8. **Interpretation** — Analyze feature importance and model predictions.
 
-- **Language:** Python
-- **Libraries:** NumPy, Pandas, Matplotlib, Seaborn
-- **Machine Learning:** Scikit-learn
-- **Environment:** Jupyter Notebook
+## 🤖 Model Development & Evaluation
+
+- **Models:** Linear, Ridge, Decision Tree, Random Forest, and Gradient Boosting Regressors.
+- **Validation:** Chronological train-test split and Time Series Cross-Validation.
+- **Hyperparameter Tuning:** RandomizedSearchCV for Random Forest and Gradient Boosting.
+- **Evaluation Metrics:** MAE, RMSE, and R².
+- **Model Interpretation:** Permutation Feature Importance.
+- **Final Model:** Tuned Random Forest Regressor.
+
+## 📈 Results & Performance
+
+Models were evaluated using MAE, RMSE, and R² on the test set.
+
+| Model                   |  Test MAE | Test RMSE |   Test R² |
+| ----------------------- | --------: | --------: | --------: |
+| **Tuned Random Forest** | **14.34** | **20.83** | **0.917** |
+| Tuned Gradient Boosting |     15.10 |     21.47 |     0.912 |
+| Ridge                   |     19.96 |     27.41 |     0.857 |
+| Median Baseline         |     53.59 |     72.61 |    -0.005 |
+
+### Key Results
+
+- **Best Model:** Tuned Random Forest Regressor.
+- Achieved exact AQI category classification on approximately **80%** of test days.
+- **99.9%** of predictions fell within one AQI category of the actual value.
+
+## 📊 Visualizations
+
+### Exploratory Data Analysis
+
+**AQI Distribution**
+
+![AQI Distribution](reports/figures/aqi_distribution.png)
+
+**City-wise Pollution**
+
+![City-wise Pollution](reports/figures/city_wise_pollution.png)
+
+**AQI & PM Trends**
+
+![AQI & PM Trends](reports/figures/aqi_pm_trends.png)
+
+**Pollutant–AQI Correlation**
+
+![Pollutant AQI Correlation](reports/figures/pollutant_aqi_correlation.png)
+
+**Pollutant Distributions**
+
+![Pollutant Distributions](reports/figures/pollutant_distributions.png)
+
+### Model Interpretability
+
+**Actual vs. Predicted & Residuals**
+
+![Actual vs Predicted & Residuals](reports/figures/actual_vs_predicted_residuals.png)
+
+**Feature Importance**
+
+![Feature Importance](reports/figures/feature_importance.png)
+
+<p align="center">
+  📈 <a href="reports/figures/"><b>Explore the Complete Visual Analysis →</b></a>
+</p>
 
 ## 📁 Project Structure
 
 ```text
-air-quality-analysis-and-prediction/
-│
+VayuTrace/
 ├── data/
 │   ├── raw/
+│   │   └── city_day.csv
 │   └── processed/
-│
+│       ├── city_day_features.csv
+│       ├── city_day_labeled.csv
+│       └── city_day_unlabeled.csv
 ├── notebooks/
-│   ├── 01_data_understanding.ipynb
+│   ├── 01_data_loading_and_inspection.ipynb
 │   ├── 02_exploratory_data_analysis.ipynb
-│   ├── 03_data_preprocessing.ipynb
-│   ├── 04_feature_engineering.ipynb
-│   ├── 05_model_training.ipynb
-│   ├── 06_model_evaluation.ipynb
-│   └── 07_aqi_prediction.ipynb
-│
-├── src/
-│   ├── data/
-│   ├── features/
-│   ├── models/
-│   └── utils/
-│
-├── models/
+│   ├── 03_feature_engineering.ipynb
+│   └── 04_model_building.ipynb
 ├── reports/
-│   └── figures/
-│
-├── README.md
+│   ├── figures/
+│   └── final_predictions.csv
 ├── requirements.txt
-└── .gitignore
+├── .gitignore
+└── README.md
+```
+
+## 🛠️ Tech Stack
+
+- **Language:** Python
+- **Data Analysis:** NumPy, Pandas, SciPy
+- **Visualization:** Matplotlib, Seaborn
+- **Machine Learning:** Scikit-learn
+- **Environment:** Jupyter Notebook
+
+## 🚀 How to Run
+
+```bash
+git clone https://github.com/manasvi-patidar/air-quality-analysis-and-prediction.git
+cd air-quality-analysis-and-prediction
+pip install -r requirements.txt
+jupyter notebook
 ```
 
 ## 👩‍💻 Author
